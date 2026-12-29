@@ -1,6 +1,6 @@
 # Receptbok
 
-A recipe book for Android, in English and Swedish. (The name is Swedish for "recipe book".) It imports recipes from links, text and photos, scales the servings and shows baking recipes in grams. Your recipes are stored on your phone and work offline. The app is free, with no account, no ads and no server of its own.
+A recipe book for Android, in English and Swedish. (The name is Swedish for "recipe book".) Share a page from a recipe site to the app and you get the recipe without the rest of the page. You can then scale the servings, see baking recipes in grams and send the recipe on to someone else. Your recipes are stored on your phone and work offline. The app is free, with no account, no ads and no server of its own.
 
 [På svenska](#på-svenska)
 
@@ -17,11 +17,21 @@ A recipe book for Android, in English and Swedish. (The name is Swedish for "rec
 
 The app is not on Google Play. When there is a new version, it says so at the top of the recipe list and you update from inside the app.
 
-## Adding recipes
+## Import from recipe sites
 
-Paste a link or some text, or share it to Receptbok from your browser, Keep or any other app. You can also type a recipe in yourself. You always get to review what the app has read before it is saved.
+Found a recipe in your browser? Tap Share and choose Receptbok, or copy the link and paste it into the app. It picks out the name, photo, servings, time, ingredients and steps, and keeps a link to the original page. You review everything before it is saved.
 
-The app reads most recipe sites and clearly laid out text on its own. Messy text and photos need an AI, which you choose under Settings:
+This works without AI on most recipe sites, because they include the recipe in a standard format (schema.org) that the app reads directly. Some sites block apps from fetching their pages. In that case, copy the recipe text and paste it instead.
+
+## Share recipes
+
+Tap Share at the bottom of a recipe to send it by text message, email or any other app that takes text. It goes out as plain text with the servings and units you have on screen, so if you have scaled a cake to 12 servings in grams, that is what the other person gets.
+
+They don't need Receptbok to read it. If they do have it, they can share the text to their own app and save it as a recipe. The photo and tags are not included.
+
+## Text and photos
+
+You can also import recipes from notes, such as Keep, or type them in yourself. The app reads clearly laid out text on its own. Messy text and photos need an AI, which you choose under Settings:
 
 - Log in to OpenRouter to use free models. They have a daily limit and may use what you send for training.
 - Use your own key for Gemini, Claude, OpenAI, OpenRouter or another service that follows OpenAI's format. Paid models read recipes much better than free ones.
@@ -32,7 +42,7 @@ You can photograph up to four pages of a recipe, printed or handwritten. Always 
 
 Choose the number of servings and whether to see original, metric or US units. Baking recipes can be shown in grams, using weights from the Swedish Food Agency and USDA. If an ingredient is missing, you can add its weight yourself. Ingredients and steps can be ticked off, and the ticks clear after 12 hours.
 
-You can search by name, tag or ingredient. The meal plan covers a week at a time and takes both recipes and your own text, such as "leftovers". A recipe can be shared as plain text, and anyone who has Receptbok can save that text as a recipe.
+You can search by name, tag or ingredient. The meal plan covers a week at a time and takes both recipes and your own text, such as "leftovers".
 
 Recipes are never translated, whichever language the app is in.
 
@@ -59,7 +69,7 @@ Found a bug? [Open an issue](https://github.com/Menturan/receptbok-app/issues), 
 
 ## På svenska
 
-Receptbok är en gratis receptbok för Android 8 och senare, på svenska och engelska. Den hämtar recept från länkar, text och foton, räknar om portionerna, växlar mellan metriska och amerikanska mått och visar bakrecept i gram. Det finns också en matsedel för veckan. Recepten ligger i telefonen och översätts aldrig.
+Receptbok är en gratis receptbok för Android 8 och senare, på svenska och engelska. Dela en sida från en receptsajt till appen, så plockar den ut namn, bild, ingredienser och steg. Du kan räkna om portionerna, växla mellan metriska och amerikanska mått och visa bakrecept i gram. Recepten delar du vidare som vanlig text, som den som har Receptbok kan spara direkt i sin app. Det finns också en matsedel för veckan. Recepten ligger i telefonen och översätts aldrig.
 
 [Ladda ner receptbok.apk](https://github.com/Menturan/receptbok-app/releases/latest/download/receptbok.apk) i telefonen och öppna filen. Android frågar om webbläsaren får installera appar.
 
