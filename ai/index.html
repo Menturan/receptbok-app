@@ -24,11 +24,21 @@ a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px }
 <a id="open" hidden>Öppna Receptbok</a>
 </main>
 <script>
+// Svenska står i sidan. Alla andra språk får engelska, precis som i appen.
+const swedish = navigator.language.toLowerCase().startsWith('sv')
+const show = (id, text) => { document.getElementById(id).textContent = text }
+if (!swedish) {
+  document.documentElement.lang = 'en'
+  document.title = 'Back to Receptbok'
+  show('title', 'Login missing')
+  show('text', 'Open Receptbok and log in under Settings, AI.')
+  show('open', 'Open Receptbok')
+}
 // Koden lämnas bara till Receptbok. Utan appens egen hemlighet går den inte att använda.
 const code = new URLSearchParams(location.search).get('code')
 if (code) {
-  document.getElementById('title').textContent = 'Nästan klart'
-  document.getElementById('text').textContent = 'Gå tillbaka till appen för att slutföra inloggningen.'
+  show('title', swedish ? 'Nästan klart' : 'Almost done')
+  show('text', swedish ? 'Gå tillbaka till appen för att slutföra inloggningen.' : 'Go back to the app to finish logging in.')
   const open = document.getElementById('open')
   open.href = 'intent://ai?code=' + encodeURIComponent(code) + '#Intent;scheme=receptbok;package=io.github.menturan.receptbok;end'
   open.hidden = false
