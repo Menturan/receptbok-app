@@ -1,66 +1,68 @@
 # Receptbok
 
-En receptbok för Android, på svenska och engelska. Den hämtar recept från länkar, text och foton, räknar om portionerna och visar bakrecept i gram. Recepten ligger i telefonen och går att läsa utan nät. Appen är gratis och har varken konto, reklam eller egen server.
+A recipe book for Android, in English and Swedish. (The name is Swedish for "recipe book".) It imports recipes from links, text and photos, scales the servings and shows baking recipes in grams. Your recipes are stored on your phone and work offline. The app is free, with no account, no ads and no server of its own.
 
-[In English](#in-english)
+[På svenska](#på-svenska)
 
 <p>
-  <img src="bilder/recept.png" width="250" alt="Receptet Mormors köttbullar med portioner, mått och ingredienser att bocka av">
-  <img src="bilder/gram.png" width="250" alt="En sockerkaka med ingredienserna i gram">
-  <img src="bilder/matsedel.png" width="250" alt="Matsedeln för vecka 11 med rätter på flera av dagarna">
+  <img src="screenshots/recipe.png" width="250" alt="A sponge cake recipe with servings, units and ingredients to tick off">
+  <img src="screenshots/grams.png" width="250" alt="The same recipe with the ingredients in grams">
+  <img src="screenshots/meal-plan.png" width="250" alt="The meal plan for week 11">
 </p>
 
-## Installera
+## Install
 
-1. Ladda ner [receptbok.apk](https://github.com/Menturan/receptbok-app/releases/latest/download/receptbok.apk) i telefonen. Du behöver Android 8 eller senare.
-2. Öppna filen. Första gången frågar Android om webbläsaren får installera appar.
+1. Download [receptbok.apk](https://github.com/Menturan/receptbok-app/releases/latest/download/receptbok.apk) on your phone. You need Android 8 or later.
+2. Open the file. The first time, Android asks whether your browser may install apps.
 
-Appen finns inte på Google Play. När det kommer en ny version står det överst i receptlistan, och du uppdaterar inifrån appen.
+The app is not on Google Play. When there is a new version, it says so at the top of the recipe list and you update from inside the app.
 
-## Lägga in recept
+## Adding recipes
 
-Klistra in en länk eller en text, eller dela den till Receptbok från webbläsaren, Keep eller någon annan app. Du kan också skriva in receptet själv. Allt som appen har tolkat får du granska innan det sparas.
+Paste a link or some text, or share it to Receptbok from your browser, Keep or any other app. You can also type a recipe in yourself. You always get to review what the app has read before it is saved.
 
-De flesta receptsajter och tydligt uppställda texter klarar appen på egen hand. Röriga texter och foton behöver en AI, och den väljer du själv under Inställningar:
+The app reads most recipe sites and clearly laid out text on its own. Messy text and photos need an AI, which you choose under Settings:
 
-- Logga in hos OpenRouter, så används gratis modeller. De har en gräns per dag och kan få använda det du skickar för träning.
-- Använd en egen nyckel till Gemini, Claude, OpenAI, OpenRouter eller en annan tjänst med OpenAI:s format. Betalda modeller tolkar mycket bättre än gratis.
+- Log in to OpenRouter to use free models. They have a daily limit and may use what you send for training.
+- Use your own key for Gemini, Claude, OpenAI, OpenRouter or another service that follows OpenAI's format. Paid models read recipes much better than free ones.
 
-Du kan fota upp till fyra sidor av ett recept, tryckt eller handskrivet. Jämför alltid mängderna med originalet, särskilt vid handstil.
+You can photograph up to four pages of a recipe, printed or handwritten. Always check the amounts against the original, especially with handwriting.
 
-## Laga och planera
+## Cooking and planning
 
-Välj antal portioner och om måtten ska vara som i originalet, metriska eller amerikanska. Bakrecept kan visas i gram, med vikter från Livsmedelsverket och USDA. Saknas en ingrediens lägger du in vikten själv. Ingredienser och steg går att bocka av, och bockarna försvinner efter 12 timmar.
+Choose the number of servings and whether to see original, metric or US units. Baking recipes can be shown in grams, using weights from the Swedish Food Agency and USDA. If an ingredient is missing, you can add its weight yourself. Ingredients and steps can be ticked off, and the ticks clear after 12 hours.
 
-Sök på namn, tagg eller ingrediens. I matsedeln lägger du recept eller egen text, till exempel "rester", på veckans dagar. Ett recept går att dela som vanlig text, och den som har Receptbok kan spara texten som ett recept.
+You can search by name, tag or ingredient. The meal plan covers a week at a time and takes both recipes and your own text, such as "leftovers". A recipe can be shared as plain text, and anyone who has Receptbok can save that text as a recipe.
 
-## Synk mellan telefoner
+Recipes are never translated, whichever language the app is in.
 
-Synken går genom en mapp på din egen Google Drive. Appen kommer bara åt filer som den själv har skapat där. När Drive är anslutet sparas också säkerhetskopior av recepten, högst en i veckan.
+## Syncing between phones
 
-Synken är fortfarande under test och fungerar bara för Google-konton som jag har lagt till. Alla andra får ett felmeddelande från Google när de försöker ansluta. Resten av appen fungerar som vanligt, men då finns receptens bilder bara i telefonen.
+Sync uses a folder in your own Google Drive. The app can only see files it has created there itself. With Drive connected, it also saves backups of your recipes, at most once a week.
 
-## Vad appen skickar
+Sync is still being tested and only works for Google accounts I have added. Everyone else gets an error from Google when they try to connect. The rest of the app works as usual, but the recipe photos are then only on your phone.
 
-- Till webbplatsen, när du importerar en länk.
-- Till den AI-tjänst du har valt: recepttexten eller fotona, när något ska tolkas.
-- Till din Google Drive, om du har anslutit den.
-- Till GitHub: en fråga om senaste versionen när appen öppnas, högst var trettionde minut. Den innehåller inget om dig eller dina recept.
+## What the app sends
 
-AI-nyckeln sparas bara i telefonen.
+- To the website, when you import a link.
+- To the AI service you have chosen: the recipe text or photos, when something needs to be read.
+- To your Google Drive, if you have connected it.
+- To GitHub: a check for the latest version when the app opens, at most every 30 minutes. It contains nothing about you or your recipes.
 
-## Om det här repot
+Your AI key is only saved on your phone.
 
-Här ligger de färdiga versionerna, som appen också uppdaterar sig från. Källkoden är inte publicerad. Sidan i mappen `ai` skickar dig tillbaka till appen efter inloggningen hos OpenRouter och sparar ingenting.
+## About this repository
 
-Har du hittat ett fel? [Skriv ett ärende](https://github.com/Menturan/receptbok-app/issues) och berätta vad du gjorde. Ta gärna med versionen, som står i Androids inställningar under Appar, Receptbok.
+This is where the finished versions are published, and where the app updates itself from. The source code is not public. The page in the `ai` folder sends you back to the app after you log in to OpenRouter. It stores nothing.
 
-## In English
+Found a bug? [Open an issue](https://github.com/Menturan/receptbok-app/issues), in English or Swedish, and describe what you did. The version number helps too. You find it in Android's settings under Apps, Receptbok.
 
-Receptbok is a free recipe book for Android 8 and later, in Swedish and English. It imports recipes from links, text and photos, scales portions, converts between metric and US units and shows baking recipes in grams. It also has a weekly meal plan. Recipes are stored on your phone and are never translated.
+## På svenska
 
-[Download receptbok.apk](https://github.com/Menturan/receptbok-app/releases/latest/download/receptbok.apk) on your phone and open it. Android will ask whether your browser may install apps.
+Receptbok är en gratis receptbok för Android 8 och senare, på svenska och engelska. Den hämtar recept från länkar, text och foton, räknar om portionerna, växlar mellan metriska och amerikanska mått och visar bakrecept i gram. Det finns också en matsedel för veckan. Recepten ligger i telefonen och översätts aldrig.
 
-Most recipe sites work without AI. Messy text and photos need one: log in to OpenRouter for free models, which may use what you send for training, or add your own API key.
+[Ladda ner receptbok.apk](https://github.com/Menturan/receptbok-app/releases/latest/download/receptbok.apk) i telefonen och öppna filen. Android frågar om webbläsaren får installera appar.
 
-Sync through Google Drive is still being tested and only works for accounts I have added. The source code is not published.
+De flesta receptsajter går bra utan AI. Röriga texter och foton kräver en: logga in hos OpenRouter för gratis modeller, som kan få använda det du skickar för träning, eller lägg in en egen nyckel.
+
+Synken genom Google Drive är under test och fungerar bara för konton som jag har lagt till. Källkoden är inte publicerad.
