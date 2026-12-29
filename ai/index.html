@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Tillbaka till Receptbok</title>
+<style>
+:root { color-scheme: light dark; --linen: #f7f8fb; --ink: #22386f; --red: #a3172f }
+@media (prefers-color-scheme: dark) { :root { --linen: #141c3d; --ink: #eef0fa; --red: #ff9aa9 } }
+body { margin: 0; padding: 48px 20px; background: var(--linen); color: var(--ink); font: 18px/1.5 system-ui, sans-serif }
+main { max-width: 26rem; margin: auto }
+h1 { margin: 0 0 12px; color: var(--red); font: 32px/1.2 Georgia, serif }
+a:not([hidden]) { display: block; margin-top: 24px; padding: 15px; background: var(--ink); color: var(--linen); font-weight: bold; text-align: center; text-decoration: none }
+a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px }
+</style>
+</head>
+<body>
+<main>
+<h1 id="title">Inloggningen saknas</h1>
+<p id="text">Öppna Receptbok och logga in under Inställningar, AI.</p>
+<a id="open" hidden>Öppna Receptbok</a>
+</main>
+<script>
+// Koden lämnas bara till Receptbok. Utan appens egen hemlighet går den inte att använda.
+const code = new URLSearchParams(location.search).get('code')
+if (code) {
+  document.getElementById('title').textContent = 'Nästan klart'
+  document.getElementById('text').textContent = 'Gå tillbaka till appen för att slutföra inloggningen.'
+  const open = document.getElementById('open')
+  open.href = 'intent://ai?code=' + encodeURIComponent(code) + '#Intent;scheme=receptbok;package=io.github.menturan.receptbok;end'
+  open.hidden = false
+  history.replaceState(null, '', location.pathname)
+}
+</script>
+</body>
+</html>

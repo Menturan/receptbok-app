@@ -2,7 +2,7 @@
 
 En receptbok för Android. Recepten ligger i telefonen och kan synkas mellan enheter genom din egen Google Drive.
 
-Här finns bara de färdiga versionerna. Appen läser härifrån för att se om det finns en ny.
+Här finns de färdiga versionerna, och appen läser härifrån för att se om det finns en ny. Sidan i `ai` skickar dig tillbaka till appen när du har loggat in hos OpenRouter. Den sparar ingenting.
 
 ## Installera
 
