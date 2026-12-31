@@ -1,0 +1,9 @@
+// The website at receptbok.nordsys.dev. Only the files in site/ are published.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "receptbok",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./site" },
+  "routes": [{ "pattern": "receptbok.nordsys.dev", "custom_domain": true }],
+  "workers_dev": false
+}
